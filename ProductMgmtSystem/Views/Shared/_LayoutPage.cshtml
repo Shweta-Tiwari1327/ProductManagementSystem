@@ -1,0 +1,61 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewBag.Title</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css" rel="stylesheet" />
+    <link href="~/Content/site.css" rel="stylesheet" />
+</head>
+
+<body class="bg-light">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <i class="fa fa-cube"></i>
+            <span>Product Admin</span>
+        </div>
+
+        <a href="/Category/Index">
+            <i class="fa fa-tags"></i>
+            <span>Categories</span>
+        </a>
+
+        <a href="/Product/Index">
+            <i class="fa fa-box"></i>
+            <span>Products</span>
+        </a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+        <div class="topbar">
+            <button id="toggleSidebar" class="btn btn-sm btn-outline-primary">
+                <i class="fa fa-bars"></i>
+            </button>
+        </div>
+
+        <div class="container-fluid mt-4">
+            @RenderBody()
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
+
+    <script>
+        $('#toggleSidebar').click(function () {
+            $('.sidebar').toggleClass('collapsed');
+            $('.main').toggleClass('expanded');
+        });
+    </script>
+
+    @RenderSection("scripts", false)
+</body>
+</html>

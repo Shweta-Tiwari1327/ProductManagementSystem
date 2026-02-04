@@ -1,0 +1,25 @@
+﻿@model ProductMgmtSystem.DAL.Category
+
+@{
+    bool isEdit = Model != null && Model.CategoryId > 0;
+}
+
+@using (Html.BeginForm(isEdit ? "Edit" : "Create", "Category", FormMethod.Post, new { @id = "categoryForm" }))
+{
+    @Html.HiddenFor(x => x.CategoryId)
+
+    <div class="mb-3">
+        <label>Category Name <span class="text-danger">*</span></label>
+        @Html.TextBoxFor(x => x.CategoryName, new { @class = "form-control", required = "required", placeholder = "Enter Category Name" })
+    </div>
+
+    <div class="mb-3">
+        <label>Description</label>
+        @Html.TextAreaFor(x => x.Description, new { @class = "form-control" })
+        @Html.ValidationMessageFor(x => x.Description, "", new { @class = "text-danger" })
+    </div>
+
+    <button type="submit" class="btn btn-success"> <i class="fa fa-check"></i> @(isEdit ? "Update" : "Save") </button>
+    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"> <i class="fa fa-times"></i> Cancel </button>
+}
+

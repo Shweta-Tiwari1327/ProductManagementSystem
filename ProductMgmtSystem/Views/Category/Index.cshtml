@@ -1,0 +1,86 @@
+﻿@model List<ProductMgmtSystem.DAL.Category>
+@{
+    ViewBag.Title = "Categories";
+    Layout = "~/Views/Shared/_LayoutPage.cshtml";
+}
+
+
+@if (TempData["msg"] != null)
+{
+    <div class="alert alert-success">@TempData["msg"]</div>
+}
+
+<h3 class="d-flex justify-content-between align-items-center">
+    Category List
+    <button class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#categoryModal" onclick="openCreateModal()">
+       + Add Category
+    </button>
+</h3>
+
+<div class="table-responsive">
+    <table id="catTable" class="table table-bordered table-striped table-hover">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Description</th>
+                <th width="120">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var c in Model)
+            {
+                <tr>
+                    <td>@c.CategoryName</td>
+                    <td>@c.Description</td>
+                    <td>
+                        <button class="btn btn-sm btn-warning" onclick="openEditModal(@c.CategoryId)">
+                            <i class="fa fa-edit"></i>
+                        </button>
+                        <a href="/Category/Delete/@c.CategoryId" class="btn btn-sm btn-danger" onclick="return confirm('Delete this category?')">
+                            <i class="fa fa-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<!-- Modal for Add/Edit -->
+<div class="modal fade" id="categoryModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title" id="modalTitle">Add Category</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div id="modalBodyContent"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts{
+    <script>
+        $(document).ready(function () {
+            $('#catTable').DataTable();
+        });
+
+        function openCreateModal() {
+            $('#modalTitle').text('Add Category');
+            $('#modalBodyContent').load('/Category/Create');
+        }
+
+        function openEditModal(id) {
+            $('#modalTitle').text('Edit Category');
+            $('#modalBodyContent').load('/Category/Edit/' + id);
+            $('#categoryModal').modal('show');
+        }
+    </script>
+}
+
+
+
+
+
